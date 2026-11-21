@@ -1,0 +1,18 @@
+[project]
+name = "omnistay-worker"
+version = "0.1.0"
+description = "Tareas de fondo: pronósticos nocturnos, reentrenamiento semanal y alertas de merma"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "celery[redis]>=5.4",
+  "omnistay-db",
+  "omnistay-ml",
+]
+
+[tool.uv.sources]
+omnistay-db = { workspace = true }
+omnistay-ml = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

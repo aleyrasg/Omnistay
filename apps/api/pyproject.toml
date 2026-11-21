@@ -1,0 +1,22 @@
+[project]
+name = "omnistay-api"
+version = "0.1.0"
+description = "API de OmniStay: monolito modular FastAPI (REST + WebSocket)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic-settings>=2.6",
+  "redis>=5.2",
+  "pyjwt>=2.10",
+  "pwdlib[argon2]>=0.2",
+  "slowapi>=0.1.9",
+  "omnistay-db",
+]
+
+[tool.uv.sources]
+omnistay-db = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

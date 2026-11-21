@@ -1,0 +1,19 @@
+[project]
+name = "omnistay-ml"
+version = "0.1.0"
+description = "Librería de pronóstico de insumos: features, modelos, métricas y explicabilidad"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "statsmodels>=0.14",
+  "statsforecast>=2.0",
+  "lightgbm>=4.5",
+  "shap>=0.46",
+  "mlflow-skinny>=2.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Env y secretos
+.env
+.env.*
+!.env.example
+
+# Datos y modelos (no se versionan)
+ml/data/*
+!ml/data/.gitkeep
+mlruns/
+mlartifacts/
+*.parquet
+*.pkl
+*.joblib
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Sistema
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

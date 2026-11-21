@@ -1,0 +1,14 @@
+[project]
+name = "omnistay-db"
+version = "0.1.0"
+description = "Modelos SQLAlchemy, migraciones Alembic y políticas RLS de OmniStay"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

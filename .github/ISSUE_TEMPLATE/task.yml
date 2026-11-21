@@ -1,0 +1,108 @@
+name: Task
+description: A unit of work for OmniStay (feature, research, infra, docs or decision)
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep it small enough to finish in about a week. If it's bigger, split it.
+        Remember to set the **milestone** and add it to the **Project** after creating it.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this issue is closed? One or two sentences.
+      placeholder: "The thesis scope is reviewed by both members and frozen in docs/plan-titulacion.md."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this matters now. Link docs, related issues or decisions.
+      placeholder: "See docs/plan-titulacion.md, section 4. Related: #12"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Workstream
+      options:
+        - Infra & security
+        - Data & ML
+        - BPM (core app)
+        - Analytics
+        - Thesis & docs
+        - Planning
+    validations:
+      required: true
+
+  - type: dropdown
+    id: objective
+    attributes:
+      label: Thesis objective
+      description: Which specific objective(s) this work supports.
+      multiple: true
+      options:
+        - OE1 - Assessment of current operation
+        - OE2 - Integrated real-time operation
+        - OE4 - KPIs and projected occupancy
+        - OE5 - Supply consumption forecasting
+        - OE6 - Cost per hotel
+        - OE7 - Evaluation
+        - Infrastructure (new objective)
+        - None / support work
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: Concrete steps. Use checkboxes so progress shows in the Project.
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How we check it's done. Make each item verifiable.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Thesis evidence
+      description: What artifact this leaves for the thesis document (diagram, table, metric, screenshot, test result).
+      placeholder: "Updated scope table; list of questions for the advisor."
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies / blockers
+      placeholder: "Blocked by #3. Needs data from the pilot hotel."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S (less than half a day)
+        - M (1-2 days)
+        - L (3-5 days)
+    validations:
+      required: false

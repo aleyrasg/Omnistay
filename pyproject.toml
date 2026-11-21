@@ -1,0 +1,52 @@
+# Raíz del workspace de Python (uv). No es un paquete instalable.
+[project]
+name = "omnistay-workspace"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+  "apps/api",
+  "apps/worker",
+  "packages/db",
+  "packages/ml",
+  "packages/synth",
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "httpx>=0.28",
+  "pre-commit>=4.0",
+]
+notebooks = [
+  "jupyterlab>=4.3",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]  # assert en pruebas
+
+[tool.ruff.lint.isort]
+known-first-party = ["omnistay_api", "omnistay_worker", "omnistay_db", "omnistay_ml", "omnistay_synth"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests", "packages/ml/tests"]
+asyncio_mode = "auto"

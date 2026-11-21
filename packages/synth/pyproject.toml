@@ -1,0 +1,21 @@
+[project]
+name = "omnistay-synth"
+version = "0.1.0"
+description = "Generador de datos sintéticos de ocupación y consumo de insumos"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "holidays>=0.60",
+  "omnistay-db",
+]
+
+[project.scripts]
+omnistay-synth = "omnistay_synth.cli:main"
+
+[tool.uv.sources]
+omnistay-db = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

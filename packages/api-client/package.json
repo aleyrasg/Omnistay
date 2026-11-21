@@ -1,0 +1,19 @@
+{
+  "name": "@omnistay/api-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript http://localhost:8000/openapi.json -o src/schema.d.ts",
+    "lint": "echo 'sin lint'",
+    "test": "echo 'sin pruebas'"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.13.3"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.4.4",
+    "typescript": "~5.6.3"
+  }
+}
