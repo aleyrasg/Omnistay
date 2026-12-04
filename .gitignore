@@ -1,0 +1,35 @@
+# Sistema y editores
+.DS_Store
+~$*
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Datos y modelos (no se versionan; los modelos van a R2)
+ml/data/*
+!ml/data/.gitkeep
+*.parquet
+*.joblib
+*.pkl
+
+# Respaldos locales
+infra/backups/

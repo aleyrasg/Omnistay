@@ -1,0 +1,12 @@
+# Solo para desarrollo local: expone PostgreSQL, Redis y la API en la propia computadora
+# para correr pruebas o `uvicorn --reload` fuera de Docker. Los puertos se cambian en
+# infra/.env (POSTGRES_PORT, REDIS_PORT, API_PORT) si ya están ocupados.
+#
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml up -d
+services:
+  postgres:
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+  redis:
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+  api:
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
